@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track and manage your online courses with this simple, clean course tracker application">
+    <title>My Course Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📚 My Course Tracker</h1>
+            <p class="subtitle">Keep track of all your online learning courses in one place</p>
+        </header>
+
+        <!-- Add Course Form -->
+        <section class="add-course-section">
+            <h2>Add New Course</h2>
+            <form id="courseForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="courseName">Course Name *</label>
+                        <input type="text" id="courseName" required placeholder="e.g., Complete Web Development Bootcamp">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instructor">Author / Instructor *</label>
+                        <input type="text" id="instructor" required placeholder="e.g., John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="platform">Platform *</label>
+                        <select id="platform" required>
+                            <option value="">Select platform...</option>
+                            <option value="Coursera">Coursera</option>
+                            <option value="Udemy">Udemy</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="edX">edX</option>
+                            <option value="DeepLearning.AI">DeepLearning.AI</option>
+                            <option value="LinkedIn Learning">LinkedIn Learning</option>
+                            <option value="Pluralsight">Pluralsight</option>
+                            <option value="Skillshare">Skillshare</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courseLink">Course Link (URL) *</label>
+                        <input type="url" id="courseLink" required placeholder="https://...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status *</label>
+                        <select id="status" required>
+                            <option value="">Select status...</option>
+                            <option value="Not started">Not started</option>
+                            <option value="In progress">In progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="notes">Notes (Optional)</label>
+                        <textarea id="notes" rows="3" placeholder="Add any additional notes about this course..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Add Course</button>
+            </form>
+        </section>
+
+        <!-- Search and Filter Section -->
+        <section class="filter-section">
+            <h2>My Courses</h2>
+            <div class="filter-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search by course name or instructor...">
+                </div>
+                <div class="filter-group">
+                    <select id="filterStatus">
+                        <option value="">All Status</option>
+                        <option value="Not started">Not started</option>
+                        <option value="In progress">In progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <select id="filterPlatform">
+                        <option value="">All Platforms</option>
+                        <option value="Coursera">Coursera</option>
+                        <option value="Udemy">Udemy</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="edX">edX</option>
+                        <option value="DeepLearning.AI">DeepLearning.AI</option>
+                        <option value="LinkedIn Learning">LinkedIn Learning</option>
+                        <option value="Pluralsight">Pluralsight</option>
+                        <option value="Skillshare">Skillshare</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Display -->
+        <section class="courses-section">
+            <div id="coursesList" class="courses-grid">
+                <!-- Courses will be dynamically added here -->
+            </div>
+            <div id="emptyState" class="empty-state">
+                <p>No courses added yet. Start by adding your first course above! 🎓</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
